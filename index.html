@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ling's homepage · 作品集</title>
+<link rel="stylesheet" href="style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body class="wash">
+
+  <!-- doodle decorations -->
+  <span class="squiggle" style="top:300px;left:40%"></span>
+
+  <!-- nav -->
+  <nav class="nav">
+    <div class="brand" aria-hidden="true"></div>
+    <div class="nav-links">
+      <a href="#gallery" data-i18n="navGallery">作品 Gallery</a>
+      <a href="#resume" data-i18n="navResume">简历 Resume</a>
+      <a href="#contact" data-i18n="navContact">联系我 Contact</a>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-set-lang="zh">中文</button>
+        <span class="lang-sep">/</span>
+        <button type="button" class="lang-btn" data-set-lang="en">ENG</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="eyebrow">✦ Hello, 欢迎来到我的小宇宙</span>
+      <h1>NICE<br>TO <span class="pink">MEET YOU</span></h1>
+      <p class="tagline" data-i18n-html="tagline">
+        我是钟灵，一名对互联网产品充满兴趣、持续探索 AI 可能性的四川大学28届电子信息专业的学生。
+        我善于与人沟通，能够在产品、内容、技术与运营之间建立连接；关注 <b>AI 产品与数字化体验</b>，喜欢把复杂的问题梳理成清晰、可用、可持续迭代的方案。
+        这里收藏了我参与搭建、运营和优化的网页与工具 —— 点开封面，就能走进每一个作品的小世界。
+      </p>
+      <div class="hero-cta">
+        <a href="resume.html" class="btn btn-primary resume-tab"><span data-i18n="btnResume">简历</span> <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11"/><path d="M19 16a2 2 0 0 1-2 2H9a2 2 0 0 0-2 2"/><path d="M9 7h6"/><path d="M9 11h6"/></svg></a>
+        <a href="#gallery" class="btn btn-primary works-tab"><span data-i18n="btnWorks">作品</span> <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></a>
+        <a href="about.html" class="btn btn-primary about-tab" data-i18n="btnAbout">关于我 ☺</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="avatar-main avatar-moon-cutout" src="assets/avatar-moon-new.png" alt="卡通形象与月亮">
+    </div>
+  </header>
+
+  <!-- gallery wishlist -->
+  <section class="section" id="gallery">
+    <div class="sec-head reveal">
+      <div class="kicker">✦ My Little Works</div>
+      <h2 data-i18n-html="galleryTitle">作品<em>画廊</em> Gallery</h2>
+      <p data-i18n="gallerySub">点击任意封面卡片，即刻跳转到对应作品</p>
+    </div>
+
+    <div class="category-banner reveal">
+      <span class="category-index">01</span>
+      <div><strong data-i18n="cat1Title">独立搭建参会助手网站与分析师信息收集网站</strong><small data-i18n="cat1Desc">从需求梳理、交互设计到上线部署，完成面向全球分析师的数字化参会与信息收集体验。</small></div>
+    </div>
+    <div class="gallery gallery-two">
+      <!-- Card 1 -->
+      <a class="card reveal" href="./works/analyst-guide/index.html">
+        <div class="tape"></div>
+        <div class="shot">
+          <span class="badge">01 · GUIDE</span>
+          <img src="assets/cover-analyst-guide.png" alt="Analyst Guide 封面">
+        </div>
+        <div class="body">
+          <span class="num" data-i18n="card1Num">作品 No.01</span>
+          <h3 class="card1-title" data-i18n-html="card1Title">腾讯云全球数字生态大会<br>分析师闭门会参会助手</h3>
+          <p data-i18n="card1Desc">分析师指南站，以沉浸式视觉呈现全球行业分析师大会，一站式了解会议议程、相关产品与资料。</p>
+          <div class="tags"><span>Web</span><span>Design</span><span>Guide</span></div>
+          <span class="visit"><span data-i18n="visitProject">进入作品页面</span> <span class="arrow">↗</span></span>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a class="card reveal" href="./works/analyst-info/index.html">
+        <div class="tape"></div>
+        <div class="shot">
+          <span class="badge">01 · FORM</span>
+          <img src="assets/cover-analyst-info.png" alt="分析师信息收集 封面">
+        </div>
+        <div class="body">
+          <span class="num" data-i18n="card2Num">作品 No.02</span>
+          <h3 data-i18n="card2Title">分析师信息收集</h3>
+          <p data-i18n="card2Desc">面向全球行业分析师的信息收集与圆桌报名平台，助力分析师大会闭门交流与生态共建。</p>
+          <div class="tags"><span>Form</span><span>Data</span><span>Intl</span></div>
+          <span class="visit"><span data-i18n="visitProject">进入作品页面</span> <span class="arrow">↗</span></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="category-banner category-banner-alt reveal">
+      <span class="category-index">02</span>
+      <div><strong data-i18n="cat2Title">优化门户网站</strong><small data-i18n="cat2Desc">持续优化 Mr.smARt Portal 的信息架构、统一工作台入口，独立搭建Agentic管线处理新增信息收集问卷</small></div>
+    </div>
+    <div class="gallery gallery-one">
+      <!-- Card 3 -->
+      <a class="card reveal" href="./works/mr-smart-portal/index.html">
+        <div class="tape"></div>
+        <div class="shot">
+          <span class="badge">02 · PORTAL</span>
+          <img src="assets/cover-mr-smart-portal.png" alt="Mr.smARt Portal 封面">
+        </div>
+        <div class="body">
+          <span class="num" data-i18n="card3Num">作品 No.03</span>
+          <h3>Mr.smARt Portal</h3>
+          <p data-i18n="card3Desc">AR 分析师门户首页，把好产品讲成好排名 —— 聚合产品排名、路线图与能力展示的统一入口。</p>
+          <div class="tags"><span>Next.js</span><span>Portal</span><span>AI</span></div>
+          <span class="visit"><span data-i18n="visitProject">进入作品页面</span> <span class="arrow">↗</span></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="category-banner category-banner-green reveal">
+      <span class="category-index">03</span>
+      <div><strong data-i18n="cat3Title">联合创建并负责营销和运营校园论坛</strong><small data-i18n="cat3Desc">微信小程序「小竹校友圈」：参与产品共创、校园社群运营与活动传播。</small></div>
+    </div>
+    <a class="community-card reveal" href="weixin://dl/business/?t=tQTb6dD73titiZe" title="打开微信小程序：小竹校友圈">
+      <div class="community-shot"><img src="assets/xiaozhu-alumni.png" alt="小竹校友圈小程序数据截图"></div>
+      <div class="community-copy"><span class="num" data-i18n="card4Num">校园论坛 · 联合创建 / 营销运营</span><h3 data-i18n="card4Title">小竹校友圈</h3><p data-i18n="card4Desc">校园校友连接与社区运营项目，面向小程序场景持续优化内容、活动与用户增长。</p><span class="visit"><span data-i18n="visitMiniProgram">打开小程序</span> <span class="arrow">↗</span></span></div>
+    </a>
+  </section>
+
+  <!-- resume -->
+  <section class="resume-section" id="resume">
+    <div class="resume-copy reveal">
+      <div class="kicker">✦ Resume</div>
+      <h2 data-i18n-html="resumeTitle">关于我的<br><em>更多故事</em></h2>
+      <p data-i18n="resumeDesc">如果你想了解我的经历、项目经验与能力侧重，可以打开完整简历。</p>
+      <a class="btn btn-primary" href="resume.html" data-i18n="resumeBtn">打开完整简历 ↗</a>
+    </div>
+    <div class="resume-preview reveal">
+      <div class="resume-paper">
+        <div class="paper-top"><span data-i18n="paperName">钟灵</span><span data-i18n="paperMeta">简历 · 2026</span></div>
+        <div class="paper-line"></div>
+        <div class="paper-name" data-i18n="paperName">钟灵</div>
+        <div class="paper-role" data-i18n="paperRole">沟通 · 营销 · 运营 · AI 探索</div>
+        <div class="paper-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="paper-stamp">OPEN<br>RESUME</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="footer" id="contact">
+    <div class="moon" data-i18n="footerTitle">☾ 联系我 Contact</div>
+    <div class="contact-details" aria-label="联系信息">
+      <a href="mailto:zl3230706027@outlook.com" data-i18n="footerEmail">邮箱：zl3230706027@outlook.com</a>
+      <a href="tel:+8619888785388" data-i18n="footerPhone">电话：+86 19888785388</a>
+    </div>
+    <p data-i18n="footerNote">感谢你来到这里 ✦</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

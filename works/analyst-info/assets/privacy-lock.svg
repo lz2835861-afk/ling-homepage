@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Privacy lock">
+  <path d="M18 28V20C18 11.716 24.716 5 33 5s15 6.716 15 15v8h-8v-8a7 7 0 0 0-14 0v8h-8Z" fill="#2f73b2"/>
+  <rect x="9" y="27" width="46" height="32" rx="8" fill="#2f73b2"/>
+  <path d="M32 36a5 5 0 0 0-2.8 9.143V51a2.8 2.8 0 1 0 5.6 0v-5.857A5 5 0 0 0 32 36Z" fill="#fff"/>
+</svg>

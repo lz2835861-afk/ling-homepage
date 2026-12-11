@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于我 · 钟灵</title>
+<link rel="stylesheet" href="style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body class="wash about-page">
+  <div class="frozen-return-bar">
+    <a class="frozen-return-tab" href="index.html" data-i18n="backHome">← 返回主页</a>
+  </div>
+
+  <nav class="nav">
+    <div class="brand" aria-hidden="true"></div>
+    <div class="nav-links">
+      <a href="index.html#gallery" data-i18n="navGallery">作品 Gallery</a>
+      <a href="resume.html" data-i18n="navResume">简历 Resume</a>
+      <a href="index.html#contact" data-i18n="navContact">联系我 Contact</a>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-set-lang="zh">中文</button>
+        <span class="lang-sep">/</span>
+        <button type="button" class="lang-btn" data-set-lang="en">ENG</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="about-detail">
+    <div class="about-gallery-head">
+      <div class="kicker">✦ About Me</div>
+      <h1 data-i18n-html="aboutHeading">关于我 <em>About Me</em></h1>
+      <p data-i18n="aboutSub">这些照片记录了我在主持、运动、公益与校园活动中的片段。</p>
+    </div>
+    <div class="photo-gallery photo-gallery-ring" id="photoGallery" aria-label="关于我的照片">
+      <div class="photo-track" id="photoTrack">
+        <figure class="photo-card"><img src="assets/about-01.jpg" alt="Photo 1" draggable="false"></figure>
+        <figure class="photo-card"><img src="assets/about-02.jpg" alt="Photo 2" draggable="false"></figure>
+        <figure class="photo-card"><img src="assets/about-03.jpg" alt="Photo 3" draggable="false"></figure>
+        <figure class="photo-card"><img src="assets/about-04.jpg" alt="Photo 4" draggable="false"></figure>
+        <figure class="photo-card"><img src="assets/about-05.jpg" alt="Photo 5" draggable="false"></figure>
+        <figure class="photo-card"><img src="assets/about-06.jpg" alt="Photo 6" draggable="false"></figure>
+      </div>
+    </div>
+    <p class="about-summary" data-i18n-html="aboutSummary">擅长主持，热爱运动，热心公益；善于沟通协调、组织活动、团队协作，<br>乐于联结多元想法，在实践中不断成长。</p>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="moon" data-i18n="footerTitle">☾ 联系我 Contact</div>
+    <div class="contact-details" aria-label="联系信息">
+      <a href="mailto:zl3230706027@outlook.com" data-i18n="footerEmail">邮箱：zl3230706027@outlook.com</a>
+      <a href="tel:+8619888785388" data-i18n="footerPhone">电话：+86 19888785388</a>
+    </div>
+    <p data-i18n="footerNote">感谢你来到这里 ✦</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const gallery = document.getElementById('photoGallery');
+      const track = document.getElementById('photoTrack');
+      if (!gallery || !track) return;
+      const cards = Array.from(track.children);
+      if (!cards.length) return;
+
+      let step = 276;
+      const updateStep = () => {
+        const w = cards[0].getBoundingClientRect().width || 240;
+        step = w + 36;
+      };
+      updateStep();
+
+      let position = 0;
+      let targetOffset = 0;
+      let dragging = false;
+      let lastX = 0;
+      let velocity = 0;
+      let targetSpeed = 52;
+      let currentSpeed = 52;
+      let previousTime = performance.now();
+
+      const render = () => {
+        const totalWidth = step * cards.length;
+        position = ((position % totalWidth) + totalWidth) % totalWidth;
+
+        for (let i = 0; i < cards.length; i++) {
+          let x = i * step - position;
+          if (x < -totalWidth / 2) x += totalWidth;
+          if (x > totalWidth / 2) x -= totalWidth;
+          cards[i].style.transform = `translate3d(${x.toFixed(2)}px, 0px, 0px)`;
+        }
+      };
+
+      const animate = (time) => {
+        const dt = Math.min((time - previousTime) / 1000, 0.05);
+        previousTime = time;
+
+        if (!dragging) {
+          if (Math.abs(targetOffset) > 0.05) {
+            const stepMove = targetOffset * Math.min(1, dt * 12);
+            position += stepMove;
+            targetOffset -= stepMove;
+          }
+          if (Math.abs(velocity) > 0.2) {
+            position += velocity * dt;
+            velocity *= Math.pow(0.06, dt);
+          } else {
+            velocity = 0;
+          }
+          currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 8);
+          position += currentSpeed * dt;
+        }
+        render();
+        requestAnimationFrame(animate);
+      };
+
+      gallery.addEventListener('dragstart', (e) => e.preventDefault());
+
+      gallery.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        dragging = true;
+        lastX = e.clientX;
+        velocity = 0;
+        targetOffset = 0;
+        gallery.classList.add('is-dragging');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (dragging) {
+          const delta = e.clientX - lastX;
+          lastX = e.clientX;
+          position -= delta;
+          velocity = -delta * 8;
+        } else {
+          const rect = gallery.getBoundingClientRect();
+          if (e.clientY >= rect.top && e.clientY <= rect.bottom && e.clientX >= rect.left && e.clientX <= rect.right) {
+            const rel = (e.clientX - rect.left) / rect.width;
+            if (rel < 0.30) {
+              targetSpeed = -140;
+            } else if (rel > 0.70) {
+              targetSpeed = 140;
+            } else {
+              targetSpeed = 52;
+            }
+          } else {
+            targetSpeed = 52;
+          }
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!dragging) return;
+        dragging = false;
+        gallery.classList.remove('is-dragging');
+      });
+
+      gallery.addEventListener('mouseleave', () => {
+        targetSpeed = 52;
+      });
+
+      gallery.addEventListener('touchstart', (e) => {
+        if (!e.touches.length) return;
+        dragging = true;
+        lastX = e.touches[0].clientX;
+        velocity = 0;
+        targetOffset = 0;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!dragging || !e.touches.length) return;
+        const x = e.touches[0].clientX;
+        const delta = x - lastX;
+        lastX = x;
+        position -= delta;
+        velocity = -delta * 8;
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        dragging = false;
+      });
+
+      gallery.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+          e.preventDefault();
+          targetOffset += e.deltaX;
+        }
+      }, { passive: false });
+
+      window.addEventListener('resize', () => {
+        updateStep();
+        render();
+      });
+      render();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
